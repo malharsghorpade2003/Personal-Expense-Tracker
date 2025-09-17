@@ -9,11 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function fetchExpenses() {
-  const token = localStorage.getItem('token'); // Retrieve the JWT token
+  const token = localStorage.getItem('token'); 
 
   fetch('http://localhost:5000/expenses', {
     headers: {
-      'Authorization': `Bearer ${token}` // Include the token in the request
+      'Authorization': `Bearer ${token}`
     }
   })
     .then(response => {
@@ -30,7 +30,7 @@ function fetchExpenses() {
 }
 
 function addExpense() {
-  const token = localStorage.getItem('token'); // Retrieve the JWT token
+  const token = localStorage.getItem('token'); 
   const text = document.getElementById('text').value;
   const amount = parseFloat(document.getElementById('amount').value);
 
@@ -44,7 +44,7 @@ function addExpense() {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}` // Include the token in the request
+      'Authorization': `Bearer ${token}`
     },
     body: JSON.stringify(expense)
   })

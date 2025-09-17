@@ -91,19 +91,19 @@ const ExpenseForm = () => {
       <div className="w-96 container mx-auto bg-white p-4 rounded-lg shadow-md w-80">
         <h4 className="text-gray-500 uppercase">Your Balance</h4>
         <h1 id="balance" className="text-3xl font-semibold">
-          ${expenses.reduce((acc, expense) => acc + expense.amount, 0).toFixed(2)}
+          ₹{expenses.reduce((acc, expense) => acc + expense.amount, 0).toFixed(2)}
         </h1>
         <div className="inc-exp-container flex justify-between mt-4">
           <div>
             <h4 className="text-gray-500 uppercase">Income</h4>
             <p id="money-plus" className="text-green-500 font-semibold">
-              +${expenses.filter(expense => expense.amount > 0).reduce((acc, expense) => acc + expense.amount, 0).toFixed(2)}
+              +₹{expenses.filter(expense => expense.amount > 0).reduce((acc, expense) => acc + expense.amount, 0).toFixed(2)}
             </p>
           </div>
           <div>
             <h4 className="text-gray-500 uppercase">Expense</h4>
             <p id="money-minus" className="text-red-500 font-semibold">
-              -${Math.abs(expenses.filter(expense => expense.amount < 0).reduce((acc, expense) => acc + expense.amount, 0)).toFixed(2)}
+              -₹{Math.abs(expenses.filter(expense => expense.amount < 0).reduce((acc, expense) => acc + expense.amount, 0)).toFixed(2)}
             </p>
           </div>
         </div>
@@ -175,7 +175,7 @@ const ExpenseForm = () => {
                   expense.amount < 0 ? 'text-red-600' : 'text-green-600'
                 }`}
               >
-                {expense.name}: ${expense.amount.toFixed(2)}
+                {expense.name}: ₹{expense.amount.toFixed(2)}
               </span>
               <button
                 className="text-red-600 font-semibold ml-4 hover:text-red-800"

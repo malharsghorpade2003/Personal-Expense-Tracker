@@ -9,32 +9,32 @@ const JWT_SECRET=require("../config");
 const app = express();
 const port = process.env.PORT || 5000;
 
-const dbURI = 'mongodb+srv://digvijaykesare1123:Vijay%401123@cluster0.jthgjzy.mongodb.net/expense';
+const dbURI = 'mongodb+srv://malharsghorpade16_db_user:rf9cKvS2eCcmT7Sz@cluster0.qygkfnn.mongodb.net/expense';
 
 mongoose.connect(dbURI, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(() => console.log('Connected to MongoDB'))
   .catch(err => console.error('Failed to connect to MongoDB', err));
 
-// Use CORS middleware
+
 app.use(cors({
-  origin: 'http://localhost:3000' // Allow specific origin
+  origin: 'http://localhost:3000'
 }));
 
-// Use body-parser middleware
+
 app.use(bodyParser.json());
 
-// Expense Schema and Model
+
 const expenseSchema = new Schema({
   name: String,
   amount: Number,
   category: String,
   date: { type: Date, default: Date.now },
-  userId: { type: Schema.Types.ObjectId, ref: 'User', required: true }//changed
+  userId: { type: Schema.Types.ObjectId, ref: 'User', required: true }
 });
 
 const Expense = mongoose.model('Expense', expenseSchema);
 
-// User Schema and Model
+
 const userSchema = new Schema({
   username: { type: String, required: true, unique: true },
   password: { type: String, required: true }
